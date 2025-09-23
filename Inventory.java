@@ -1,14 +1,15 @@
-import java.util.HashMap;
-import java.util.Map;
+
+import java.util.List;
 import java.util.Scanner;
+import java.util.ArrayList;
 
 public class Inventory {
 
     public static void main(String[] args) {
-        inventarioApp(new HashMap<String, Integer>());
+        inventarioApp(new ArrayList<Producto>());
     }
 
-    public static void inventarioApp(HashMap<String, Integer> inventario) {
+    public static void inventarioApp(List<Producto> inventario) {
         Scanner sc = new Scanner(System.in);
         String menu;
 
@@ -17,7 +18,7 @@ public class Inventory {
             menu = sc.nextLine();
 
             if (menu.equals("1")) {
-                añadirProducto(sc, inventario);
+                añadirProductos(sc, inventario);
             } else if (menu.equals("2")) {
                 leerInventario(inventario);
             } else if (menu.equals("4")) {
@@ -28,40 +29,66 @@ public class Inventory {
         }  
     }
 
-    public static void añadirProducto(Scanner sc, HashMap<String,Integer> inventario) {
-        System.out.println("Cuantos productos desea añadir?"); // Nos pide la cantidad de productos que queremos agregar para el for
-        int nProductos = sc.nextInt();
-        sc.nextLine();
+    public static Producto leerProducto(Scanner sc) {
 
-        for (int i = 0; i < nProductos; i++) { // Debido a que i es 0 debera recorrerlo hasta que llegue a la cantidad de nProductos 
-            System.out.println("Añada el nombre del producto: ");
+        System.out.println("Añada el nombre del producto: ");
             String nombreProducto = sc.nextLine();
 
             System.out.println("Añada la cantidad del producto: ");
-            Integer cantidadProducto = sc.nextInt();
-            sc.nextLine();
-            inventario.put(nombreProducto, cantidadProducto);
-       }
-       
+            Integer cantidadProducto = Integer.parseInt(sc.nextLine());
+
+            System.out.println("Añada el precio del producto.: ");
+            Double precioProducto = Double.parseDouble(sc.nextLine());
+
+            return new Producto(nombreProducto, cantidadProducto, precioProducto);
     }
 
-    public static void leerInventario(HashMap<String,Integer> inventario) {
+    public static void añadirProductos(Scanner sc, List<Producto> inventario) {
+        System.out.println("Cuantos productos desea añadir?"); // Nos pide la cantidad de productos que queremos agregar para el for
+        int nProductos = Integer.parseInt(sc.nextLine());
+
+        for (int i = 0; i < nProductos; i++) { // Debido a que i es 0 debera recorrerlo hasta que llegue a la cantidad de nProductos
+            Producto p = leerProducto(sc);
+            inventario.add(p);
+        }
+    }
+
+    public static class Producto {
+        String nombre;
+        Integer cantidad;
+        Double precio;
+
+        Producto(String nombre, Integer cantidad, Double precio) {
+            this.nombre = nombre;
+            this.cantidad = cantidad;
+            this.precio = precio;
+        }
+
+        public void info() {
+            System.out.println("Nombre: %s, Cantidad: %d, Precio: %.2f".formatted(nombre, cantidad, precio));
+        }
+
+    }
+
+    public static void leerInventario(List<Producto> inventario) {
         if (inventario.isEmpty()) {
             System.out.println("No hay productos disponibles actualmente");
         } else {
-            for (Map.Entry<String,Integer> productos : inventario.entrySet()) {
-                System.out.println("Productos: " + productos.getKey() + " - " + "Cantidad: " + productos.getValue());
+            for (Producto productos : inventario) {
+                System.out.println("Nombre: %s, Cantidad: %d, Precio: %.2f".formatted(productos.nombre, productos.cantidad, productos.precio));
             }
         }
     }
 
-    public static void buscarProducto(Scanner sc,HashMap<String,Integer> inventario) {
+    public static void buscarProducto(Scanner sc, List<Producto> inventario) {
         System.out.println("Escriba el nombre del producto que desea buscar");
         var buscadorProducto = sc.nextLine();
 
-        for (Map.Entry<String,Integer> buscador : inventario.entrySet()) {
-            if (buscadorProducto.equals(buscador.getKey())) {
+        for (Producto buscador : inventario) {
+            if (buscadorProducto.equals(buscador.nombre)) {
                 System.out.println("Producto encontrado!");
+            } else {
+                System.out.println("Producto no encontrado");
             }
         } 
     }
