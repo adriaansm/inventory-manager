@@ -13,18 +13,25 @@ public class Inventory {
         Scanner sc = new Scanner(System.in);
         String menu;
 
-        while (true) {
+        outer: while (true) {
             System.out.println("Bienvenido a su inventario\n1. Agregar producto\n2. Mostrar inventario\n3. Buscar producto\n4. Salir");
             menu = sc.nextLine();
 
-            if (menu.equals("1")) {
-                añadirProductos(sc, inventario);
-            } else if (menu.equals("2")) {
-                leerInventario(inventario);
-            } else if (menu.equals("4")) {
-                break;
-            } else {
-                buscarProducto(sc, inventario);
+            switch (menu) {
+                case "1":
+                    añadirProductos(sc, inventario);
+                    break;
+                case "2":
+                    leerInventario(inventario);
+                    break;
+                case "3":
+                    buscarProducto(sc, inventario);
+                    break;
+                case "4":
+                    break outer;
+                default:
+                    System.out.println("Opción no válida");
+                    break;
             }
         }  
     }
